@@ -1,0 +1,68 @@
+.container {
+  height: 780px;
+  width: 390px;
+  background: white;
+  margin: 20px auto;
+  padding: 0;
+}
+.img-fluid {
+  width: 100%;
+  height: 213px;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+.translationPart {
+  margin-top: 25px;
+  max-width: 360px;
+  height: 500px;
+  border: 2px solid #18191a;
+  border-radius: 15px;
+  display: block;
+  margin: 25px auto;
+  overflow-y: auto;
+}
+
+h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #0569b6;
+  line-height: 150%;
+  margin-top: 15px;
+}
+.textToTranslate {
+  width: 300px;
+  height: 118px;
+  overflow-y: auto;
+  border-radius: 8px;
+  border: none;
+  background-color: #eff0f4;
+  padding: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: semibold;
+  resize: v;
+}
+label {
+  margin-left: 10px;
+  font-size: 20px;
+  font-weight: bold;
+}
+.radio {
+  display: block;
+  justify-items: left;
+  align-items: center;
+  padding: 0 40px;
+  margin-top: 20px;
+}
+.translateBtn {
+  width: 322px;
+  height: 50px;
+  border: none;
+  background-color:#0569b6;
+  color: white;
+  border-radius: 6px;
+  font-weight: bold;
+  margin-top: 50px;
+}
