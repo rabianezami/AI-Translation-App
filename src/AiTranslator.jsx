@@ -11,7 +11,6 @@ export default function AiTranslator() {
 
   const polyglot = new Polyglot();
 
- 
   const handleTranslate = async () => {
     if (!prompt || !language) {
       alert("Please enter text and select a language");
@@ -30,6 +29,7 @@ export default function AiTranslator() {
     setTranslation("");
 
     try {
+      // ✅ Fetch from our secure serverless API
       const res = await fetch("/api/translate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

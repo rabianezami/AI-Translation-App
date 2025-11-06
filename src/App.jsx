@@ -1,5 +1,6 @@
 import AiTranslator from "./AiTranslator";
 import "./App.css";
+
   
 function App() {
   return (
