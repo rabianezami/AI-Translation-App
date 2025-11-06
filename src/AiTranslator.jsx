@@ -10,8 +10,8 @@ export default function AiTranslator() {
   const [showTranslation, setShowTranslation] = useState(false);
 
   const polyglot = new Polyglot();
-  const openAiKey = import.meta.env.VITE_OPENAI_API_KEY;
 
+ 
   const handleTranslate = async () => {
     if (!prompt || !language) {
       alert("Please enter text and select a language");
@@ -30,33 +30,18 @@ export default function AiTranslator() {
     setTranslation("");
 
     try {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+      const res = await fetch("/api/translate", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openAiKey}`,
-        },
-        body: JSON.stringify({
-          model: "gpt-4o-mini",
-          messages: [
-            { role: "system", content: "You are a helpful translator." },
-            {
-              role: "user",
-              content: `Translate the following text to ${language}: ${prompt}`,
-            },
-          ],
-          max_tokens: 500,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt, language }),
       });
 
       const data = await res.json();
       console.log("OpenAI Response:", data);
 
-      if (data.error) throw new Error(data.error.message);
+      if (data.error) throw new Error(data.error);
 
-      const text = data.choices?.[0]?.message?.content?.trim();
-      if (!text) throw new Error("No translation returned");
-
+      const text = data.translation || "No translation returned";
       polyglot.extend({ [key]: text });
       setTranslation(text);
       setShowTranslation(true);
